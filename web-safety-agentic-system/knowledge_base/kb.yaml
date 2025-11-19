@@ -1,0 +1,9 @@
+spec_version: v1
+kind: knowledge_base 
+name: knowb
+description: |
+   A description of what information this knowledge base addresses
+documents:
+   - "google_page_quality_guidelines.pdf"
+vector_index:
+   embeddings_model_name: ibm/slate-125m-english-rtrvr-v2

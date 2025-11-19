@@ -1,0 +1,140 @@
+agents:
+  security_risk_agent:
+    name: Security Risk Agent
+    llm: watsonx/ibm/granite-3-8b-instruct
+    style: default
+    hide_reasoning: False
+    description: |
+      This agent assesses the security risks associated with the web page being viewed.
+    instructions: |
+      Analyze the web page for potential security threats and provide a risk assessment.
+    collaborators:
+      - content_quality_agent
+      - creator_reputation_agent
+    tools:
+      - security_analyzer
+    knowledge_base:
+      - google_page_quality_guidelines.pdf
+    restrictions: editable
+
+  content_quality_agent:
+    name: Content Quality Agent
+    llm: watsonx/ibm/granite-3-8b-instruct
+    style: default
+    hide_reasoning: False
+    description: |
+      This agent evaluates the quality of the main content on the web page.
+    instructions: |
+      Assess the content quality based on relevance, accuracy, and depth.
+    collaborators:
+      - security_risk_agent
+      - creator_reputation_agent
+    tools:
+      - content_quality_checker
+    knowledge_base:
+      - google_page_quality_guidelines.pdf
+    restrictions: editable
+
+  creator_reputation_agent:
+    name: Creator Reputation Agent
+    llm: watsonx/ibm/granite-3-8b-instruct
+    style: default
+    hide_reasoning: False
+    description: |
+      This agent assesses the reputation of content creators and website owners.
+    instructions: |
+      Evaluate the reputation based on historical data and user feedback.
+    collaborators:
+      - security_risk_agent
+      - content_quality_agent
+    tools:
+      - reputation_validator
+    knowledge_base:
+      - google_page_quality_guidelines.pdf
+    restrictions: editable
+
+  eeat_evaluator_agent:
+    name: E-E-A-T Evaluator Agent
+    llm: watsonx/ibm/granite-3-8b-instruct
+    style: default
+    hide_reasoning: False
+    description: |
+      This agent evaluates the expertise, authoritativeness, and trustworthiness of the content.
+    instructions: |
+      Assess the E-E-A-T factors of the content and provide a rating.
+    collaborators:
+      - security_risk_agent
+      - content_quality_agent
+    tools:
+      - eeat_assessor
+    knowledge_base:
+      - google_page_quality_guidelines.pdf
+    restrictions: editable
+
+  orchestrator_agent:
+    name: Orchestrator Agent
+    llm: watsonx/ibm/granite-3-8b-instruct
+    style: default
+    hide_reasoning: False
+    description: |
+      This agent coordinates the interactions between other agents and manages the workflow.
+    instructions: |
+      Facilitate communication between agents and aggregate their assessments.
+    collaborators:
+      - security_risk_agent
+      - content_quality_agent
+      - creator_reputation_agent
+      - eeat_evaluator_agent
+    tools: []
+    knowledge_base: []
+    restrictions: editable
+
+tools:
+  security_analyzer:
+    description: Analyzes security risks based on the input provided.
+    functionality: |
+      This tool checks for common security vulnerabilities and provides a risk score.
+
+  content_quality_checker:
+    description: Evaluates the quality of the main content on the web page.
+    functionality: |
+      This tool assesses content relevance, accuracy, and depth.
+
+  reputation_validator:
+    description: Assesses the reputation of content creators and website owners.
+    functionality: |
+      This tool checks historical data and user feedback for reputation analysis.
+
+  eeat_assessor:
+    description: Evaluates the expertise, authoritativeness, and trustworthiness of the content.
+    functionality: |
+      This tool provides an E-E-A-T rating based on defined criteria.
+
+  page_metadata_extractor:
+    description: Extracts relevant metadata from the web page being analyzed.
+    functionality: |
+      This tool retrieves metadata such as title, description, and keywords.
+
+knowledge_base:
+  - google_page_quality_guidelines.pdf
+
+config:
+  parameters:
+    agent_timeout: 30
+    max_retries: 3
+    logging_level: INFO
+    output_format: JSON
+
+requirements:
+  - ibm-watson
+  - requests
+  - pandas
+  - PyPDF2
+
+README:
+  overview: |
+    This project aims to enhance internet user safety by providing insights into web page quality.
+  setup_instructions: |
+    Install the required dependencies listed in requirements.txt and configure the agents as needed.
+  usage_guidelines: |
+    Run the orchestrator agent to initiate the assessment process and receive aggregated results.

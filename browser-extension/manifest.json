@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Watson Orchestrate Page Evaluator",
+  "version": "1.0",
+  "permissions": ["tabs", "scripting", "storage"],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
